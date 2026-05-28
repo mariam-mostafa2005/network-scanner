@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetScanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb2"></div>
+
+<div class="wrapper">
+
+    <div class="navbar">
+        <div class="brand">
+            <div class="brand-icon"><i class="ti ti-radar-2"></i></div>
+            <div>
+                <div class="brand-name">NetScanner</div>
+                <div class="brand-version">v2.0 — Security Edition</div>
+            </div>
+        </div>
+        <div class="pulse-badge">
+            <div class="pulse-dot"></div>
+            <span id="navStatus">Ready to scan</span>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-title">Discover your <span>network</span></div>
+        <div class="hero-sub">Full security analysis — ports, OS detection, ping test & more</div>
+
+        <!-- أزرار الـ Features -->
+        <div class="btn-grid">
+            <button class="feature-btn btn-blue" onclick="startScan()">
+                <i class="ti ti-radar-2"></i>
+                <span class="btn-label">Basic Scan</span>
+                <span class="btn-desc">Discover connected devices</span>
+            </button>
+            <button class="feature-btn btn-purple" onclick="startSecurityScan()">
+                <i class="ti ti-shield-check"></i>
+                <span class="btn-label">Security Scan</span>
+                <span class="btn-desc">Full security report</span>
+            </button>
+            <button class="feature-btn btn-green" onclick="startOSScan()">
+                <i class="ti ti-cpu"></i>
+                <span class="btn-label">OS Detection</span>
+                <span class="btn-desc">Detect operating systems</span>
+            </button>
+            <button class="feature-btn btn-orange" onclick="startPortScan()">
+                <i class="ti ti-plug"></i>
+                <span class="btn-label">Port Scanner</span>
+                <span class="btn-desc">Scan 1000+ ports</span>
+            </button>
+            <button class="feature-btn btn-red" onclick="startPingTest()">
+                <i class="ti ti-activity"></i>
+                <span class="btn-label">Ping Test</span>
+                <span class="btn-desc">Test connection quality</span>
+            </button>
+            <button class="feature-btn btn-gray" onclick="openRouter()">
+                <i class="ti ti-router"></i>
+                <span class="btn-label">Router Panel</span>
+                <span class="btn-desc">Open router settings</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics">
+        <div class="metric m-green">
+            <div class="metric-icon"><i class="ti ti-device-desktop"></i></div>
+            <div class="metric-val" id="metricDevices">—</div>
+            <div class="metric-label">Devices online</div>
+        </div>
+        <div class="metric m-orange">
+            <div class="metric-icon"><i class="ti ti-lock-open"></i></div>
+            <div class="metric-val" id="metricPorts">—</div>
+            <div class="metric-label">Open ports</div>
+        </div>
+        <div class="metric m-blue">
+            <div class="metric-icon"><i class="ti ti-clock"></i></div>
+            <div class="metric-val" id="metricAvg">—</div>
+            <div class="metric-label">Avg response</div>
+        </div>
+        <div class="metric m-purple">
+            <div class="metric-icon"><i class="ti ti-network"></i></div>
+            <div class="metric-val" id="metricSubnet">—</div>
+            <div class="metric-label">Subnet scanned</div>
+        </div>
+    </div>
+
+    <div id="loadingWrap" class="loading-wrap hidden">
+        <i class="ti ti-loader ti-spin"></i>
+        <span id="loadingText">Scanning...</span>
+    </div>
+
+    <!-- Router Info -->
+    <div id="routerPanel" class="panel hidden">
+        <div class="panel-header">
+            <div class="panel-title"><i class="ti ti-world"></i> Router information</div>
+        </div>
+        <div class="router-row">
+            <div class="r-item featured">
+                <div class="r-label">Public IP</div>
+                <div class="r-val" id="rIp">—</div>
+            </div>
+            <div class="r-item">
+                <div class="r-label">Country</div>
+                <div class="r-val" id="rCountry">—</div>
+            </div>
+            <div class="r-item">
+                <div class="r-label">City</div>
+                <div class="r-val" id="rCity">—</div>
+            </div>
+            <div class="r-item">
+                <div class="r-label">ISP</div>
+                <div class="r-val" id="rIsp">—</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div id="devicesPanel" class="panel hidden">
+        <div class="panel-header">
+            <div class="panel-title"><i class="ti ti-devices"></i>
+                <span id="panelTitle">Connected devices</span>
+            </div>
+            <div class="count-chip" id="deviceCount">0 found</div>
+        </div>
+        <div id="deviceList"></div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
